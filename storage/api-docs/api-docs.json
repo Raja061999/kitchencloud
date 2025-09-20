@@ -1,0 +1,824 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Let's Dine",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/mobile/login": {
+            "post": {
+                "tags": [
+                    "Customer Authentication"
+                ],
+                "summary": "Get OTP for login",
+                "operationId": "login",
+                "requestBody": {
+                    "description": "User credential",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Otp send to Email"
+                    },
+                    "400": {
+                        "description": "Error sending OTP email"
+                    }
+                }
+            }
+        },
+        "/api/mobile/loginOtp": {
+            "post": {
+                "tags": [
+                    "Customer Authentication"
+                ],
+                "summary": "Verify OTP and Email for login",
+                "operationId": "loginOtp",
+                "requestBody": {
+                    "description": "User credentials",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "otp": {
+                                        "type": "integer",
+                                        "format": "number"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "OTP match successfully"
+                    },
+                    "400": {
+                        "description": "Invalid OTP"
+                    }
+                }
+            }
+        },
+        "/api/mobile/userDetails": {
+            "post": {
+                "tags": [
+                    "Customer Authentication"
+                ],
+                "summary": "Update User Details",
+                "operationId": "userDetails",
+                "requestBody": {
+                    "description": "Update user details and get token",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "id": {
+                                        "type": "integer"
+                                    },
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "User Update successfully"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                }
+            }
+        },
+        "/api/mobile/logout": {
+            "post": {
+                "tags": [
+                    "Customer Authentication"
+                ],
+                "summary": "Logout session and update user logout time",
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "Successfully logged out"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/user/getUserInfo": {
+            "get": {
+                "tags": [
+                    "Get User Information"
+                ],
+                "summary": "Get User Information",
+                "description": "Get user details",
+                "operationId": "user_details",
+                "responses": {
+                    "200": {
+                        "description": "User Details"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/user/getOtp": {
+            "post": {
+                "tags": [
+                    "Edit User Information"
+                ],
+                "summary": "Get OTP for edit user's email and phone number",
+                "operationId": "user_verify",
+                "requestBody": {
+                    "description": "User Credentials",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "phone": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "OTP Send to email"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/user/verifyOtp": {
+            "post": {
+                "tags": [
+                    "Edit User Information"
+                ],
+                "summary": "Verify user's email or phone number with otp",
+                "operationId": "verfication_check",
+                "requestBody": {
+                    "description": "User Credentials and otp",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "phone": {
+                                        "type": "integer"
+                                    },
+                                    "otp": {
+                                        "type": "integer",
+                                        "format": "number"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "OTP verified"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/user/editUser": {
+            "post": {
+                "tags": [
+                    "Edit User Information"
+                ],
+                "summary": "Update User Details",
+                "operationId": "user_edit",
+                "requestBody": {
+                    "description": "User detail fields",
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "phone": {
+                                        "type": "integer"
+                                    },
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "image": {
+                                        "type": "file"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "User Updated Successfully"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/booking/storeBooking": {
+            "post": {
+                "tags": [
+                    "Reservation"
+                ],
+                "summary": "Reserve a table",
+                "operationId": "StoreBooking",
+                "requestBody": {
+                    "description": "Booking fields",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "user_id": {
+                                        "type": "integer"
+                                    },
+                                    "branch_id": {
+                                        "type": "integer"
+                                    },
+                                    "booking_date": {
+                                        "type": "string"
+                                    },
+                                    "booking_time": {
+                                        "type": "string"
+                                    },
+                                    "seats": {
+                                        "type": "integer"
+                                    },
+                                    "customize": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Booking Created"
+                    },
+                    "400": {
+                        "description": "Invalid email or phone number / An error occurred "
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/booking/bookedList": {
+            "get": {
+                "tags": [
+                    "Reservation"
+                ],
+                "summary": "Booking List",
+                "description": "Get all the Booking List of customer",
+                "operationId": "booked_details",
+                "responses": {
+                    "200": {
+                        "description": "Booking List"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/booking/cancelBooking": {
+            "post": {
+                "tags": [
+                    "Reservation"
+                ],
+                "summary": "Cancel Booked Table",
+                "operationId": "cancel_booking",
+                "requestBody": {
+                    "description": "required fields",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "bookingId": {
+                                        "type": "string"
+                                    },
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Your Reservation has been Cancelled Successfully"
+                    },
+                    "400": {
+                        "description": "No Reservation data found / An error occurred "
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/branch/branchDetails": {
+            "get": {
+                "tags": [
+                    "Branch Details"
+                ],
+                "summary": "Branch list with details",
+                "operationId": "list",
+                "responses": {
+                    "200": {
+                        "description": "Branch list with details"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/branch/list": {
+            "get": {
+                "tags": [
+                    "Reservation"
+                ],
+                "summary": "Branch List",
+                "description": "Get all the branch List",
+                "operationId": "branch_Details",
+                "responses": {
+                    "200": {
+                        "description": "Branch List"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/branch/seatShow": {
+            "post": {
+                "tags": [
+                    "Reservation"
+                ],
+                "summary": "Get Seat Information for given date and time",
+                "operationId": "branch_seat_show",
+                "requestBody": {
+                    "description": "branch id and booking details",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "branch_id": {
+                                        "type": "integer"
+                                    },
+                                    "location": {
+                                        "type": "string"
+                                    },
+                                    "booking_date": {
+                                        "type": "string"
+                                    },
+                                    "booking_time": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Seat Information"
+                    },
+                    "401": {
+                        "description": "Authorization Failed"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/categories/allProducts": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get all product Details",
+                "description": "Get Product Details",
+                "operationId": "category_with_subCategory_with_products",
+                "responses": {
+                    "200": {
+                        "description": "Product Details"
+                    }
+                }
+            }
+        },
+        "/api/mobile/categories/specialMenu": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get Special Menu",
+                "description": "Get Special Menu",
+                "operationId": "special_menu_products",
+                "responses": {
+                    "200": {
+                        "description": "Special Menu Details"
+                    }
+                }
+            }
+        },
+        "/api/mobile/coupon/list": {
+            "get": {
+                "tags": [
+                    "Coupon"
+                ],
+                "summary": "List the available coupon",
+                "operationId": "couponlist",
+                "responses": {
+                    "200": {
+                        "description": "Coupon List"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/discountedProducts": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "List the discounted products",
+                "operationId": "get_discounted_products",
+                "responses": {
+                    "200": {
+                        "description": "List the discounted products"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/addToFavorites": {
+            "post": {
+                "tags": [
+                    "Favourite Products"
+                ],
+                "summary": "Add products as favourite",
+                "operationId": "putFavoriteList",
+                "requestBody": {
+                    "description": "Product ID",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Product removed from favorites or Product added to favorites"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/getFavorites": {
+            "get": {
+                "tags": [
+                    "Favourite Products"
+                ],
+                "summary": "Get all fav products for specific customer",
+                "operationId": "getFavoritedProducts",
+                "responses": {
+                    "200": {
+                        "description": "Favourite Product List"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/getAddons": {
+            "post": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get Addons List for products",
+                "operationId": "get_addons",
+                "requestBody": {
+                    "description": "Product IDs",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product_id": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Addons List"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/addtocart": {
+            "post": {
+                "tags": [
+                    "Order"
+                ],
+                "summary": "Get List of add to cart products",
+                "operationId": "get_addtocart_products",
+                "requestBody": {
+                    "description": "Product details",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product": {
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_quantity": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Products List"
+                    },
+                    "400": {
+                        "description": "Products not found / An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/giveStarRating": {
+            "post": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Give a star rating for product",
+                "operationId": "putStarRating",
+                "requestBody": {
+                    "description": "Product ID",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product_id": {
+                                        "type": "integer"
+                                    },
+                                    "rating": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "200": {
+                        "description": "Rating added sucessfully / Rating updated sucessfully"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/mobile/products/highlyRated": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get all high rating product",
+                "operationId": "getHighlyRatedProducts",
+                "responses": {
+                    "200": {
+                        "description": "Highly Rated Products"
+                    },
+                    "400": {
+                        "description": "An error occurred"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "name": "bearerAuth",
+                "in": "header",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    }
+}
